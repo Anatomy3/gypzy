@@ -1,0 +1,208 @@
+"use client"
+
+import { useCallback, useState } from "react"
+import { motion, useAnimationFrame, useMotionValue } from "framer-motion"
+import Image from "next/image"
+
+import { Reveal } from "./reveal"
+
+const COLOR_COLLECTIONS = [
+  { name: "Cream", gradient: "linear-gradient(135deg, #f7ede2 0%, #f1d6b8 100%)" },
+  { name: "Dark Brown", gradient: "linear-gradient(135deg, #3e2a1f 0%, #2a180e 100%)" },
+  { name: "Blackjet", gradient: "linear-gradient(135deg, #2d2d2d 0%, #121212 100%)" },
+  { name: "Almond", gradient: "linear-gradient(135deg, #d7b899 0%, #b6936e 100%)" },
+  { name: "Cairo", gradient: "linear-gradient(135deg, #c29a60 0%, #9e7534 100%)" },
+  { name: "Butter", gradient: "linear-gradient(135deg, #ffe7a5 0%, #f4cc52 100%)" },
+  { name: "Navy", gradient: "linear-gradient(135deg, #1c2f57 0%, #0c1831 100%)" },
+  { name: "Rodeo", gradient: "linear-gradient(135deg, #ab4f34 0%, #7a2c17 100%)" },
+  { name: "Redwine", gradient: "linear-gradient(135deg, #6c1f2b 0%, #4a0f19 100%)" },
+  { name: "Army", gradient: "linear-gradient(135deg, #4b5a32 0%, #313c20 100%)" },
+] as const
+
+type CollectionCard = {
+  id: string
+  name: string
+  image?: string
+  count?: string
+  objectPosition?: string
+  gradient?: string
+}
+
+const collections: CollectionCard[] = [
+  {
+    id: "semua-produk",
+    name: "Semua Produk",
+    image: "/modern-armchair-pillows.png",
+    count: "Semua item",
+  },
+  {
+    id: "tas-selempang-bahu-pria",
+    name: "Tas Selempang & Bahu Pria",
+    image: "/images/tas-selempang-bahu-pria/IMG_5849.JPG",
+    count: "12 model",
+    objectPosition: "center 90%",
+  },
+  {
+    id: "tas-selempang-bahu-wanita",
+    name: "Tas Selempang & Bahu Wanita",
+    image: "/images/tas-selempang-bahu-pria/IMG_5637.JPG",
+    count: "14 model",
+    objectPosition: "center 80%",
+  },
+  ...COLOR_COLLECTIONS.map((color) => ({
+    id: `warna-${color.name.toLowerCase().replace(/\s+/g, "-")}`,
+    name: color.name,
+    gradient: color.gradient,
+    count: "Warna populer",
+  })),
+]
+
+const CARD_WIDTH = 320
+const CARD_GAP = 32
+const marqueeCollections = [...collections, ...collections]
+const scrollDistance = collections.length * (CARD_WIDTH + CARD_GAP) - CARD_GAP
+const AUTO_SPEED = 80 // pixels per second
+
+const normalizeOffset = (value: number) => {
+  let result = value
+  while (result <= -scrollDistance) {
+    result += scrollDistance
+  }
+  while (result > 0) {
+    result -= scrollDistance
+  }
+  return result
+}
+
+export function CollectionStrip() {
+  const x = useMotionValue(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const dragConstraints = { left: -scrollDistance, right: 0 }
+
+  useAnimationFrame((_, delta) => {
+    if (isDragging) {
+      return
+    }
+
+    const moveBy = (AUTO_SPEED * delta) / 1000
+    const nextPosition = x.get() - moveBy
+    x.set(normalizeOffset(nextPosition))
+  })
+
+  const handleDragStart = useCallback(() => {
+    setIsDragging(true)
+  }, [])
+
+  const handleDragEnd = useCallback(() => {
+    setIsDragging(false)
+    x.set(normalizeOffset(x.get()))
+  }, [x])
+
+  return (
+    <section className="overflow-hidden pt-8 pb-20 lg:pt-14 lg:pb-24">
+      <div className="mb-5">
+        <Reveal>
+          <div className="container-custom text-center">
+            <h2 className="mb-4 text-6xl font-normal text-neutral-900">Kategori</h2>
+            <p className="mx-auto max-w-2xl text-lg text-neutral-600">
+              Jelajahi kategori tas kurasi kami - perpaduan estetika bohemian dan kegunaan harian.
+            </p>
+          </div>
+        </Reveal>
+      </div>
+
+      <div className="relative">
+        <Reveal delay={0.1}>
+          <div className="relative overflow-hidden">
+            <motion.div
+              className="flex w-max gap-8 px-6 will-change-transform"
+              style={{ x }}
+              drag="x"
+              dragConstraints={dragConstraints}
+              dragElastic={0.05}
+              dragMomentum={false}
+              onDragStart={handleDragStart}
+              onDragEnd={handleDragEnd}
+            >
+              {marqueeCollections.map((collection, index) => {
+                const isColorCard = Boolean(collection.gradient)
+
+                return (
+                  <motion.div
+                    key={`${collection.id}-${index}`}
+                    className="group w-80 flex-shrink-0 cursor-pointer"
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
+                    aria-hidden={index >= collections.length}
+                  >
+                    <div className="relative mb-4 aspect-[4/5] overflow-hidden rounded-2xl">
+                      {isColorCard ? (
+                        <div className="relative h-full w-full rounded-2xl" style={{ background: collection.gradient }}>
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.4),_transparent_60%)] opacity-25" />
+                          <div className="relative flex h-full w-full flex-col justify-between rounded-2xl p-6 text-white">
+                            <div className="space-y-2">
+                              <p className="text-xs uppercase tracking-[0.35em] text-white/70">Varian Warna</p>
+                              <h3 className="text-2xl font-semibold tracking-wide drop-shadow-sm lg:text-3xl">
+                                {collection.name}
+                              </h3>
+                            </div>
+                            <p className="text-sm text-white/85">
+                              Temukan tas pilihan dengan nuansa {collection.name.toLowerCase()} yang paling dicari
+                              pelanggan.
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <motion.div
+                            className="relative h-full w-full"
+                            whileHover={{ filter: "blur(1px)" }}
+                            transition={{ duration: 0.3 }}
+                          >
+                            <Image
+                              src={collection.image || "/placeholder.svg"}
+                              alt={collection.name}
+                              fill
+                              className="object-cover"
+                              style={collection.objectPosition ? { objectPosition: collection.objectPosition } : undefined}
+                              sizes="320px"
+                            />
+                            <div className="absolute inset-0 bg-black/20 transition-all duration-300 group-hover:bg-black/30" />
+                          </motion.div>
+
+                          <div className="absolute inset-0 flex items-center justify-center p-4">
+                            <motion.div
+                              className="text-center"
+                              initial={{ opacity: 0.9 }}
+                              whileHover={{ opacity: 1, scale: 1.05 }}
+                              transition={{ duration: 0.3 }}
+                            >
+                              <div className="inline-block rounded-xl bg-black/40 px-4 py-3 backdrop-blur-sm">
+                                <h3 className="mb-1 text-2xl font-bold tracking-wider text-white drop-shadow-md lg:text-3xl">
+                                  {collection.name}
+                                </h3>
+                                {collection.count && (
+                                  <p className="text-xs text-white/90 lg:text-sm">{collection.count}</p>
+                                )}
+                              </div>
+                            </motion.div>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </motion.div>
+                )
+              })}
+            </motion.div>
+          </div>
+        </Reveal>
+      </div>
+
+      <div className="mt-8 text-center">
+        <p className="text-sm text-neutral-500">
+          &lt;- Kategori berputar otomatis dari kanan ke kiri — seret untuk jelajah manual kapan saja.
+        </p>
+      </div>
+    </section>
+  )
+}
