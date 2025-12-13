@@ -200,7 +200,7 @@ export function CollectionStrip() {
 
       <div className="mt-8 text-center">
         <p className="text-sm text-neutral-500">
-          &lt;- Kategori berputar otomatis dari kanan ke kiri — seret untuk jelajah manual kapan saja.
+      
         </p>
       </div>
     </section>
