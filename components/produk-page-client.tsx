@@ -83,7 +83,7 @@ const PRODUCT_COPY: Record<
 > = {
   id: {
     title: "Produk Tas Gypsy",
-    description: "Jelajahi koleksi tas gypsy kami. Gambar masih menggunakan aset template, silakan ganti sesuai kebutuhan.",
+    description: "Jelajahi koleksi tas gypsy kami.",
     searchHeadingTemplate: 'Hasil pencarian untuk "{term}"',
     searchIntro: "Berikut daftar produk yang sesuai dengan pencarianmu.",
     searchEmpty: "Kami tidak menemukan produk yang cocok dengan pencarianmu. Coba kata kunci lain.",
