@@ -121,8 +121,7 @@ function KatalogContent() {
             <div className="mb-10">
               <h1 className="text-3xl lg:text-5xl text-neutral-900">Katalog Tas Gypsy</h1>
               <p className="mt-3 text-neutral-600 max-w-2xl">
-                Jelajahi koleksi tas gypsy dengan detail bordir, anyaman, serta aksen kulit. Semua foto saat ini
-                hanyalah placeholder dari template—silakan ganti dengan foto produk Anda.
+                Jelajahi koleksi tas gypsy dengan detail bordir, anyaman, serta aksen kulit.
               </p>
             </div>
           </Reveal>
