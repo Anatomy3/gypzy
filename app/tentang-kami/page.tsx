@@ -133,9 +133,9 @@ export default function TentangKamiPage() {
             Merayakan jiwa nomaden lewat tas Gypsy yang hangat dan fungsional.
           </h1>
           <p className="mt-6 max-w-3xl text-base sm:text-lg text-white/80">
-            Gypsy adalah label tas urban yang lahir dari kebutuhan untuk bergerak bebas tanpa kehilangan sentuhan personal.
-            Bersama jaringan Gipzy Reseller, kami meracik desain modular, material berdampak rendah, dan detail craft
-            bernapas supaya setiap tas terasa akrab sejak pertama dipakai.
+           Gypsy lahir dari ide sederhana pembuatan tas yang mendukung gaya hidup urban tanpa mengorbankan sentuhan personal.
+           Setiap tas dirancang dengan desain modular, bahan ramah lingkungan, dan detail yang diperhatikan dengan cermat, sehingga terasa nyaman sejak pertama dipakai.
+           Bersama jaringan Gipzy Reseller, kami ingin membagikan pengalaman memakai tas yang fleksibel, stylish, dan selalu dekat dengan penggunanya.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             {STATS.map((item) => (
