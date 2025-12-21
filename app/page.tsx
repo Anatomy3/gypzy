@@ -4,6 +4,7 @@ import { Suspense } from "react"
 import { HeroSection } from "@/components/hero-section"
 import { FeaturedProducts } from "@/components/featured-products"
 import { CollectionStrip } from "@/components/collection-strip"
+import { UmkmSection } from "@/components/umkm-section"
 import { MaterialsSection } from "@/components/materials-section"
 import { NewsletterSection } from "@/components/newsletter-section"
 import { SocialFloatingLinks } from "@/components/social-floating-links"
@@ -15,6 +16,7 @@ function HomeContent() {
       <div data-floating-sentinel="hero-end" aria-hidden="true" className="h-1" />
       <FeaturedProducts />
       <CollectionStrip />
+      <UmkmSection />
       <MaterialsSection />
       <NewsletterSection />
       <SocialFloatingLinks />
@@ -29,3 +31,4 @@ export default function HomePage() {
     </Suspense>
   )
 }
+
